@@ -1,0 +1,868 @@
+/* ==========================================================================
+   Ahmed A. Metwally — Lightweight Academic Homepage
+   Inspired by the classic Jon Barron / Samuel Schmidgall academic aesthetic:
+   pure white canvas, restrained blue/orange links, generous whitespace,
+   clean Lato typography, zero clutter, fully responsive.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --border: #e6e8ec;
+  --border-strong: #d4d8df;
+  --text: #1c1e21;
+  --text-muted: #57606a;
+  --text-subtle: #6e7781;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --highlight-bg: #fffbe6;
+  --max-width: 840px;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Verdana, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.58;
+}
+
+/* Links */
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link-hover);
+  outline: none;
+}
+
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--link);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  color: #fff;
+}
+
+/* ==========================================================================
+   Hero / Header (Classic 2-Column Academic Layout)
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 215px;
+  gap: 32px;
+  align-items: center;
+  padding: 18px 0 18px;
+}
+
+.hero-name {
+  margin: 0 0 14px;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  text-align: center;
+  color: #111111;
+}
+
+.hero-role {
+  margin: -8px 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.hero-bio p {
+  margin: 0 0 11px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.hero-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-metrics {
+  margin: 14px 0 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hero-metrics strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hero-metrics .sep {
+  margin: 0 7px;
+  color: var(--border-strong);
+}
+
+.hero-links {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-links .sep {
+  margin: 0 6px;
+  color: #b4b9c2;
+  user-select: none;
+}
+
+.hero-photo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-photo-link {
+  display: block;
+  line-height: 0;
+  border-radius: 50%;
+}
+
+.hero-photo {
+  width: 205px;
+  height: 205px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-photo-link:hover .hero-photo {
+  transform: scale(1.018);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Quiet Jump Navigation */
+.jump-nav {
+  margin: 14px 0 26px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  font-size: 13px;
+}
+
+.jump-nav a {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.jump-nav a:hover {
+  color: var(--link-hover);
+}
+
+/* ==========================================================================
+   Section Headings
+   ========================================================================== */
+section {
+  margin-bottom: 36px;
+  scroll-margin-top: 20px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+
+.section-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.section-intro {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   News / Highlights (Compact Editorial List)
+   ========================================================================== */
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.news-date {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Research Vision (Subtle Inline Pillars)
+   ========================================================================== */
+.vision-list {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.vision-list li {
+  margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   Publications Filter Bar (Minimal Text-Link Tabs)
+   ========================================================================== */
+.pub-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 3px 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--link-hover);
+}
+
+.filter-btn.active {
+  color: #111111;
+  font-weight: 700;
+  border-bottom-color: var(--link);
+}
+
+.author-legend {
+  font-size: 12.5px;
+  color: var(--text-subtle);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Publication Rows (Faithful to Reference Site)
+   ========================================================================== */
+.pub-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 8px;
+  border-radius: 4px;
+  transition: background-color 0.18s ease, opacity 0.2s ease;
+}
+
+.pub-item:hover {
+  background-color: #fafbfc;
+}
+
+.pub-item.is-featured {
+  background-color: transparent;
+}
+
+.pub-item.is-hidden {
+  display: none;
+}
+
+.pub-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pub-thumb-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 3px;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pub-thumb-btn:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.pub-thumb {
+  width: 100%;
+  max-height: 175px;
+  object-fit: contain;
+  display: block;
+}
+
+.pub-body {
+  min-width: 0;
+}
+
+.pub-title {
+  margin: 0 0 3px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.pub-title a {
+  color: var(--link);
+}
+
+.pub-title a:hover {
+  color: var(--link-hover);
+}
+
+.pub-authors {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #30343a;
+}
+
+.pub-authors strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.pub-venue {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.pub-venue em {
+  font-style: italic;
+}
+
+.pub-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 700;
+  color: #9a3412;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 3px;
+  padding: 0 5px;
+  vertical-align: 1px;
+}
+
+.pub-links {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.pub-links .bibtex-toggle {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--link);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.pub-links .bibtex-toggle:hover {
+  color: var(--link-hover);
+}
+
+.pub-summary {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: #2f3338;
+}
+
+.bibtex-box {
+  margin-top: 9px;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  position: relative;
+}
+
+.bibtex-box[hidden] {
+  display: none;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  padding-right: 60px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #24292f;
+}
+
+.copy-bib-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-bib-btn:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+/* ==========================================================================
+   Structured Academic Lists (Experience, Education, Talks, Service, Patents)
+   ========================================================================== */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 142px 1fr;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.timeline-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeline-content h3 {
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.timeline-meta {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.timeline-desc {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.54;
+  color: var(--text);
+}
+
+/* Compact bullet lists (Talks, Patents, Software, Awards) */
+.compact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compact-list li {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 14px;
+  padding: 5px 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+.compact-list li:last-child {
+  border-bottom: none;
+}
+
+.compact-year {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.compact-list.wide-meta li {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 6px 0;
+}
+
+/* Open Source Software Rows */
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.repo-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.repo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.repo-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.repo-lang {
+  font-size: 12px;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+}
+
+.repo-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+/* Two-column compact block for Service / Honors / Grants */
+.two-col-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 36px;
+}
+
+.subsection-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.plain-bullets {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 13.6px;
+  line-height: 1.56;
+}
+
+.plain-bullets li {
+  margin-bottom: 4px;
+}
+
+.reviewer-inline {
+  margin: 6px 0 0;
+  font-size: 13.6px;
+  line-height: 1.58;
+  color: var(--text);
+}
+
+/* Native <details> expander for keeping page compact */
+details.clean-details {
+  margin-top: 8px;
+}
+
+details.clean-details summary {
+  cursor: pointer;
+  color: var(--link);
+  font-size: 13.5px;
+  list-style: none;
+  display: inline-block;
+  padding: 4px 0;
+  user-select: none;
+}
+
+details.clean-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.clean-details summary:hover {
+  color: var(--link-hover);
+}
+
+details.clean-details[open] summary {
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+/* ==========================================================================
+   Figure Lightbox Modal
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 20, 24, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 2000;
+  cursor: zoom-out;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-inner {
+  max-width: min(92vw, 980px);
+  max-height: 90vh;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+}
+
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: calc(90vh - 68px);
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-caption {
+  margin: 10px 4px 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 720px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 720px) {
+  .container {
+    padding: 20px 18px 40px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .hero-photo-wrap {
+    order: -1;
+  }
+
+  .hero-photo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hero-name {
+    font-size: 27px;
+  }
+
+  .pub-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f2f5;
+  }
+
+  .pub-thumb-btn {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .timeline-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .two-col-section,
+  .repo-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news-list li {
+    grid-template-columns: 74px 1fr;
+    gap: 8px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .jump-nav,
+  .pub-controls,
+  .bibtex-toggle,
+  .lightbox {
+    display: none !important;
+  }
+  body {
+    font-size: 11pt;
+  }
+  a {
+    color: #000;
+  }
+  .pub-item {
+    break-inside: avoid;
+    padding: 8px 0;
+  }
+}
