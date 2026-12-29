@@ -13,7 +13,7 @@
       if (match) visible += 1;
     });
     if (pubCountEl) {
-      pubCountEl.textContent = `${visible} ${visible === 1 ? 'paper' : 'papers'}`;
+      pubCountEl.textContent = category === 'all' ? '' : ` · Showing ${visible} selected`;
     }
   }
 
