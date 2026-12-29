@@ -108,70 +108,8 @@
     lightboxClose.addEventListener('click', closeLightbox);
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (lightbox && lightbox.classList.contains('open')) closeLightbox();
-      if (bioModal && bioModal.classList.contains('open')) closeBioModal();
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+      closeLightbox();
     }
   });
-
-  // 4. Speaker Bio modal & clipboard copy
-  const bioOpen = document.getElementById('bio-open');
-  const bioModal = document.getElementById('bio-modal');
-  const bioClose = document.getElementById('bio-close');
-  const bioCopy = document.getElementById('bio-copy');
-  const bioContent = document.getElementById('bio-content');
-
-  function openBioModal() {
-    if (!bioModal) return;
-    bioModal.classList.add('open');
-    bioModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeBioModal() {
-    if (!bioModal) return;
-    bioModal.classList.remove('open');
-    bioModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (window.location.hash === '#bio') {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-  }
-
-  if (bioOpen) {
-    bioOpen.addEventListener('click', openBioModal);
-  }
-  if (bioClose) {
-    bioClose.addEventListener('click', closeBioModal);
-  }
-  if (bioModal) {
-    bioModal.addEventListener('click', (e) => {
-      if (e.target === bioModal) closeBioModal();
-    });
-  }
-  if (bioCopy && bioContent) {
-    bioCopy.addEventListener('click', async () => {
-      const text = Array.from(bioContent.querySelectorAll('p'))
-        .map((p) => p.textContent.trim().replace(/\s+/g, ' '))
-        .join('\n\n');
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-      const orig = bioCopy.textContent;
-      bioCopy.textContent = 'Copied';
-      setTimeout(() => { bioCopy.textContent = orig; }, 1600);
-    });
-  }
-  if (window.location.hash === '#bio') {
-    openBioModal();
-  }
 })();

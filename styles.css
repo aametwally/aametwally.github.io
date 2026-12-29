@@ -159,28 +159,6 @@ a:focus-visible {
   user-select: none;
 }
 
-.hero-link-btn {
-  appearance: none;
-  border: none;
-  background: none;
-  padding: 0;
-  font: inherit;
-  color: var(--link);
-  cursor: pointer;
-  transition: color 0.16s ease;
-}
-
-.hero-link-btn:hover,
-.hero-link-btn:focus-visible {
-  color: var(--link-hover);
-  outline: none;
-}
-
-.hero-link-btn:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .hero-photo-wrap {
   display: flex;
   justify-content: center;
@@ -813,116 +791,6 @@ details.clean-details[open] summary {
 }
 
 /* ==========================================================================
-   Speaker Bio Modal
-   ========================================================================== */
-.bio-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 20, 24, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  z-index: 2000;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
-}
-
-.bio-modal.open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.bio-modal-inner {
-  width: 100%;
-  max-width: 660px;
-  max-height: 86vh;
-  overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
-  padding: 22px 26px 24px;
-}
-
-.bio-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.bio-modal-header h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: #111111;
-}
-
-.bio-modal-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.bio-copy-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.bio-copy-btn:hover {
-  border-color: var(--link);
-  color: var(--link);
-  background: #ffffff;
-}
-
-.bio-close-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 24px;
-  line-height: 1;
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.bio-close-btn:hover {
-  background: var(--surface-subtle);
-  color: #111111;
-}
-
-.bio-modal-body p {
-  margin: 0 0 12px;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.bio-modal-body p:last-child {
-  margin-bottom: 0;
-}
-
-/* ==========================================================================
    Responsive Design
    ========================================================================== */
 @media (max-width: 720px) {
@@ -988,8 +856,7 @@ details.clean-details[open] summary {
   .jump-nav,
   .pub-controls,
   .bibtex-toggle,
-  .lightbox,
-  .bio-modal {
+  .lightbox {
     display: none !important;
   }
   body {
